@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b42">
+<title>SANKALP 2K27 | Photo Generator</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #07152f;
+  color: white;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding: 30px 15px;
+  background: linear-gradient(135deg,#06132d,#102c60);
+  border-bottom: 2px solid #d8aa45;
+}
+
+header h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(27px,5vw,45px);
+  color: #edc65e;
+  letter-spacing: 2px;
+}
+
+header h2 {
+  font-size: 13px;
+  letter-spacing: 4px;
+  margin-top: 10px;
+}
+
+header p {
+  margin-top: 12px;
+  color: #bdcce5;
+  font-size: 13px;
+}
+
+.container {
+  width: min(1100px,94%);
+  margin: 30px auto;
+}
+
+.steps {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.step {
+  border: 1px solid #bd9847;
+  padding: 10px 17px;
+  border-radius: 30px;
+  font-size: 12px;
+  color: #f4d47d;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 22px;
+}
+
+.panel {
+  background: #10234a;
+  border: 1px solid #c9a44e;
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.panel h3 {
+  color: #edc65e;
+  margin-bottom: 18px;
+}
+
+.upload {
+  border: 2px dashed #c9a44e;
+  padding: 30px 15px;
+  text-align: center;
+  border-radius: 12px;
+  cursor: pointer;
+  background: #0a1936;
+}
+
+.upload:hover {
+  background: #172e59;
+}
+
+.upload .symbol {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.upload p {
+  font-size: 12px;
+  color: #b8c8df;
+  margin-top: 8px;
+}
+
+input[type=file] {
+  display: none;
+}
+
+.controls {
+  margin-top: 22px;
+}
+
+.control {
+  margin-bottom: 18px;
+}
+
+.control label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+
+input[type=range] {
+  width: 100%;
+  accent-color: #e6bc54;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 9px;
+  padding: 13px 17px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.reset {
+  background: #253b64;
+  color: white;
+  width: 100%;
+  border: 1px solid #64799d;
+}
+
+.preview-panel {
+  text-align: center;
+}
+
+.preview-area {
+  background: #09152d;
+  border: 1px solid #30466b;
+  border-radius: 12px;
+  padding: 12px;
+  min-height: 260px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 570px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.placeholder {
+  color: #aabbd5;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 17px;
+}
+
+.download {
+  background: linear-gradient(135deg,#f7d46d,#c58b20);
+  color: #15213d;
+}
+
+.whatsapp {
+  background: #168d4c;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  color: #9bacc8;
+  font-size: 12px;
+  padding: 25px 10px;
+}
+
+#status {
+  font-size: 12px;
+  color: #edc65e;
+  margin-top: 12px;
+  min-height: 18px;
+}
+
+@media(max-width:750px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    width: 94%;
+    margin: 18px auto;
+  }
+
+  .panel {
+    padding: 17px;
+  }
+
+  canvas {
+    max-height: 400px;
+  }
+}
+
+@media(max-width:380px) {
+  .actions {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>SANKALP - 2K27</h1>
+  <h2>ANNUAL DAY CELEBRATION</h2>
+  <p>BEST ENGLISH MEDIUM SCHOOL &amp; BEST INTERNATIONAL PU COLLEGE</p>
+  <p>Your Moment. Our Memories.</p>
+</header>
+
+<main class="container">
+
+  <div class="steps">
+    <div class="step">01 · UPLOAD PHOTO</div>
+    <div class="step">02 · ADJUST OPTIONAL</div>
+    <div class="step">03 · DOWNLOAD & SHARE</div>
+  </div>
+
+  <div class="layout">
+
+    <section class="panel">
+      <h3>Upload Your Photograph</h3>
+
+      <label class="upload" for="photoInput">
+        <div class="symbol">📸</div>
+        <strong>Choose Your Photo</strong>
+        <p>JPG, PNG or WEBP · Maximum 15 MB</p>
+      </label>
+
+      <input
+        type="file"
+        id="photoInput"
+        accept="image/jpeg,image/png,image/webp"
+      >
+
+      <div class="controls">
+
+        <h3>Adjust Photo (Optional)</h3>
+
+        <div class="control">
+          <label>
+            Zoom
+            <span id="zoomValue">100%</span>
+          </label>
+          <input
+            type="range"
+            id="zoom"
+            min="100"
+            max="250"
+            value="100"
+          >
+        </div>
+
+        <div class="control">
+          <label>
+            Horizontal Position
+            <span id="xValue">0</span>
+          </label>
+          <input
+            type="range"
+            id="posX"
+            min="-100"
+            max="100"
+            value="0"
+          >
+        </div>
+
+        <div class="control">
+          <label>
+            Vertical Position
+            <span id="yValue">0</span>
+          </label>
+          <input
+            type="range"
+            id="posY"
+            min="-100"
+            max="100"
+            value="0"
+          >
+        </div>
+
+        <button class="reset" id="reset" disabled>
+          ↺ Reset Adjustments
+        </button>
+
+      </div>
+
+      <div id="status">Upload a photograph to begin.</div>
+    </section>
+
+    <section class="panel preview-panel">
+
+      <h3>Your SANKALP Photograph</h3>
+
+      <div class="preview-area" id="previewArea">
+
+        <div class="placeholder" id="placeholder">
+          🖼️<br>
+          Your framed photograph<br>
+          will appear here.
+        </div>
+
+        <canvas id="canvas" hidden></canvas>
+
+      </div>
+
+      <div class="actions">
+
+        <button class="download" id="download" disabled>
+          ↓ Download HD
+        </button>
+
+        <button class="whatsapp" id="share" disabled>
+          Share on WhatsApp
+        </button>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
+
+<footer>
+  © 2027 SANKALP-2K27 · Samartha Vidyaniketana Trust (R)
+  <br><br>
+  BEST English Medium School & BEST International P.U. College
+</footer>
+
+<script>
+const photoInput = document.getElementById("photoInput");
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+const frame = new Image();
+frame.src = "./border.png";
+
+let photo = null;
+let photoURL = null;
+let frameReady = false;
+
+const zoom = document.getElementById("zoom");
+const posX = document.getElementById("posX");
+const posY = document.getElementById("posY");
+
+const downloadBtn = document.getElementById("download");
+const shareBtn = document.getElementById("share");
+const resetBtn = document.getElementById("reset");
+const status = document.getElementById("status");
+
+frame.onload = () => {
+  frameReady = true;
+  canvas.width = frame.naturalWidth;
+  canvas.height = frame.naturalHeight;
+
+  if (photo) render();
+};
+
+frame.onerror = () => {
+  status.textContent =
+    "Could not load border.png. Check that it is in the same folder.";
+};
+
+photoInput.addEventListener("change", async (e) => {
+
+  const file = e.target.files[0];
+
+  if (!file) return;
+
+  if (file.size > 15 * 1024 * 1024) {
+    status.textContent = "Please choose a photo under 15 MB.";
+    photoInput.value = "";
+    return;
+  }
+
+  if (!file.type.startsWith("image/")) {
+    status.textContent = "Please select a valid image.";
+    return;
+  }
+
+  try {
+    const bitmap = await createImageBitmap(file);
+
+    if (photoURL) URL.revokeObjectURL(photoURL);
+
+    photoURL = URL.createObjectURL(file);
+    photo = bitmap;
+
+    resetAdjustments();
+
+    if (frameReady) {
+      render();
+    } else {
+      status.textContent = "Loading photo frame...";
+    }
+
+  } catch (error) {
+    status.textContent = "Unable to open this photograph.";
+  }
+});
+
+function resetAdjustments() {
+  zoom.value = 100;
+  posX.value = 0;
+  posY.value = 0;
+
+  updateLabels();
+}
+
+function updateLabels() {
+  document.getElementById("zoomValue").textContent =
+    zoom.value + "%";
+
+  document.getElementById("xValue").textContent =
+    posX.value;
+
+  document.getElementById("yValue").textContent =
+    posY.value;
+}
+
+function render() {
+
+  if (!photo || !frameReady) return;
+
+  const cw = canvas.width;
+  const ch = canvas.height;
+
+  ctx.clearRect(0, 0, cw, ch);
+
+  // Automatically fit photograph into canvas.
+  const baseScale = Math.max(
+    cw / photo.width,
+    ch / photo.height
+  );
+
+  const scale = baseScale * (Number(zoom.value) / 100);
+
+  const drawWidth = photo.width * scale;
+  const drawHeight = photo.height * scale;
+
+  const offsetX =
+    (cw - drawWidth) / 2 +
+    (Number(posX.value) / 100) * cw * 0.35;
+
+  const offsetY =
+    (ch - drawHeight) / 2 +
+    (Number(posY.value) / 100) * ch * 0.35;
+
+  // Draw user's photograph first.
+  ctx.drawImage(
+    photo,
+    offsetX,
+    offsetY,
+    drawWidth,
+    drawHeight
+  );
+
+  // Draw transparent event frame above photo.
+  ctx.drawImage(
+    frame,
+    0,
+    0,
+    cw,
+    ch
+  );
+
+  canvas.hidden = false;
+  document.getElementById("placeholder").hidden = true;
+
+  downloadBtn.disabled = false;
+  shareBtn.disabled = false;
+  resetBtn.disabled = false;
+
+  status.textContent = "Your SANKALP photograph is ready!";
+  updateLabels();
+}
+
+[zoom, posX, posY].forEach(input => {
+  input.addEventListener("input", () => {
+    updateLabels();
+    render();
+  });
+});
+
+resetBtn.addEventListener("click", () => {
+  resetAdjustments();
+  render();
+});
+
+function downloadImage() {
+
+  if (!photo) return;
+
+  canvas.toBlob(blob => {
+
+    if (!blob) {
+      status.textContent = "Image generation failed.";
+      return;
+    }
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+
+    a.href = url;
+    a.download = "SANKALP-2K27-Photo.png";
+
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+
+  }, "image/png");
+}
+
+downloadBtn.addEventListener("click", downloadImage);
+
+shareBtn.addEventListener("click", async () => {
+
+  if (!photo) return;
+
+  canvas.toBlob(async blob => {
+
+    if (!blob) return;
+
+    const file = new File(
+      [blob],
+      "SANKALP-2K27-Photo.png",
+      { type: "image/png" }
+    );
+
+    try {
+
+      if (
+        navigator.canShare &&
+        navigator.canShare({ files: [file] })
+      ) {
+        await navigator.share({
+          files: [file],
+          title: "SANKALP-2K27",
+          text: "My SANKALP-2K27 Annual Day photograph!"
+        });
+
+      } else {
+        downloadImage();
+
+        window.open(
+          "https://wa.me/?text=" +
+          encodeURIComponent(
+            "My SANKALP-2K27 Annual Day photograph!"
+          ),
+          "_blank"
+        );
+      }
+
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        status.textContent =
+          "Please download the image and share it manually.";
+      }
+    }
+
+  }, "image/png");
+});
+</script>
+
+</body>
+</html>
