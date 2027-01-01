@@ -4,241 +4,320 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071b42">
-<title>SANKALP 2K27 | Photo Generator</title>
+<meta name="theme-color" content="#07152f">
+<title>SANKALP-2K27 | Official Photo Generator</title>
 
 <style>
+:root {
+  --navy:#07152f;
+  --panel:#10234a;
+  --gold:#e9bd58;
+  --gold2:#b98626;
+  --white:#fff;
+  --muted:#b8c8df;
+}
+
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #07152f;
-  color: white;
-  min-height: 100vh;
+  background:var(--navy);
+  color:white;
+  font-family:Arial,sans-serif;
+  min-height:100vh;
 }
 
 header {
-  text-align: center;
-  padding: 30px 15px;
-  background: linear-gradient(135deg,#06132d,#102c60);
-  border-bottom: 2px solid #d8aa45;
+  text-align:center;
+  padding:32px 15px;
+  background:linear-gradient(135deg,#06132d,#16366d);
+  border-bottom:2px solid var(--gold);
 }
 
 header h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(27px,5vw,45px);
-  color: #edc65e;
-  letter-spacing: 2px;
+  font-family:Georgia,serif;
+  font-size:clamp(28px,5vw,46px);
+  color:var(--gold);
+  letter-spacing:3px;
 }
 
 header h2 {
-  font-size: 13px;
-  letter-spacing: 4px;
-  margin-top: 10px;
+  font-size:13px;
+  letter-spacing:5px;
+  margin-top:10px;
 }
 
 header p {
-  margin-top: 12px;
-  color: #bdcce5;
-  font-size: 13px;
+  font-size:12px;
+  color:#c8d7ee;
+  margin-top:12px;
 }
 
 .container {
-  width: min(1100px,94%);
-  margin: 30px auto;
+  width:min(1150px,94%);
+  margin:30px auto;
 }
 
 .steps {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 25px;
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
 }
 
 .step {
-  border: 1px solid #bd9847;
-  padding: 10px 17px;
-  border-radius: 30px;
-  font-size: 12px;
-  color: #f4d47d;
+  border:1px solid var(--gold2);
+  color:#f5d782;
+  padding:11px 18px;
+  border-radius:30px;
+  font-size:12px;
 }
 
 .layout {
-  display: grid;
-  grid-template-columns: 340px 1fr;
-  gap: 22px;
+  display:grid;
+  grid-template-columns:340px 1fr;
+  gap:22px;
 }
 
 .panel {
-  background: #10234a;
-  border: 1px solid #c9a44e;
-  border-radius: 16px;
-  padding: 22px;
+  background:var(--panel);
+  border:1px solid #b99143;
+  border-radius:17px;
+  padding:22px;
+  min-width:0;
 }
 
 .panel h3 {
-  color: #edc65e;
-  margin-bottom: 18px;
+  color:var(--gold);
+  margin-bottom:18px;
+  font-family:Georgia,serif;
 }
 
 .upload {
-  border: 2px dashed #c9a44e;
-  padding: 30px 15px;
-  text-align: center;
-  border-radius: 12px;
-  cursor: pointer;
-  background: #0a1936;
+  display:block;
+  padding:32px 15px;
+  border:2px dashed #d3ae5d;
+  border-radius:13px;
+  text-align:center;
+  cursor:pointer;
+  background:#0a1936;
+  transition:.2s;
 }
 
 .upload:hover {
-  background: #172e59;
+  background:#1b3562;
 }
 
 .upload .symbol {
-  font-size: 38px;
-  margin-bottom: 12px;
+  font-size:42px;
+  margin-bottom:12px;
 }
 
 .upload p {
-  font-size: 12px;
-  color: #b8c8df;
-  margin-top: 8px;
+  color:var(--muted);
+  font-size:12px;
+  margin-top:9px;
 }
 
 input[type=file] {
-  display: none;
+  display:none;
 }
 
 .controls {
-  margin-top: 22px;
+  margin-top:25px;
 }
 
 .control {
-  margin-bottom: 18px;
+  margin:20px 0;
 }
 
 .control label {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-  margin-bottom: 9px;
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+  margin-bottom:10px;
 }
 
 input[type=range] {
-  width: 100%;
-  accent-color: #e6bc54;
+  width:100%;
+  accent-color:var(--gold);
+  cursor:pointer;
 }
 
 button {
-  cursor: pointer;
-  border: none;
-  border-radius: 9px;
-  padding: 13px 17px;
-  font-weight: bold;
-  font-size: 14px;
+  border:none;
+  padding:14px 16px;
+  border-radius:9px;
+  font-size:14px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover:not(:disabled) {
+  transform:translateY(-2px);
+  filter:brightness(1.1);
 }
 
 button:disabled {
-  opacity: .4;
-  cursor: not-allowed;
+  opacity:.4;
+  cursor:not-allowed;
 }
 
 .reset {
-  background: #253b64;
-  color: white;
-  width: 100%;
-  border: 1px solid #64799d;
+  background:#293e65;
+  color:white;
+  width:100%;
+  border:1px solid #7184a4;
 }
 
 .preview-panel {
-  text-align: center;
+  text-align:center;
 }
 
 .preview-area {
-  background: #09152d;
-  border: 1px solid #30466b;
-  border-radius: 12px;
-  padding: 12px;
-  min-height: 260px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
+  background:#08152d;
+  border:1px solid #344b70;
+  border-radius:12px;
+  min-height:300px;
+  padding:12px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
 }
 
 canvas {
-  display: block;
-  max-width: 100%;
-  max-height: 570px;
-  width: auto;
-  height: auto;
-  object-fit: contain;
+  max-width:100%;
+  max-height:590px;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  display:block;
 }
 
 .placeholder {
-  color: #aabbd5;
-  font-size: 14px;
-  line-height: 1.8;
+  color:#aabbd5;
+  font-size:14px;
+  line-height:2;
 }
 
 .actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 17px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:17px;
 }
 
 .download {
-  background: linear-gradient(135deg,#f7d46d,#c58b20);
-  color: #15213d;
+  background:linear-gradient(135deg,#f7d879,#c48b20);
+  color:#14203a;
+}
+
+.upload-online {
+  background:linear-gradient(135deg,#315db2,#142e66);
+  color:white;
+  border:1px solid #8ba9e6;
+}
+
+.secondary-actions {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:12px;
 }
 
 .whatsapp {
-  background: #168d4c;
-  color: white;
+  background:#168d4c;
+  color:white;
 }
 
-footer {
-  text-align: center;
-  color: #9bacc8;
-  font-size: 12px;
-  padding: 25px 10px;
+.copy {
+  background:#263e68;
+  color:white;
+  border:1px solid #637da9;
+}
+
+.link-area {
+  margin-top:18px;
+  padding:15px;
+  border:1px solid #bd9847;
+  background:#091a36;
+  border-radius:10px;
+  text-align:left;
+  display:none;
+}
+
+.link-area label {
+  color:var(--gold);
+  font-size:12px;
+}
+
+.link-row {
+  display:flex;
+  gap:8px;
+  margin-top:10px;
+}
+
+.link-row input {
+  flex:1;
+  min-width:0;
+  padding:11px;
+  background:#172c50;
+  border:1px solid #51698d;
+  color:white;
+  border-radius:7px;
+  font-size:12px;
+}
+
+.link-row button {
+  padding:10px 14px;
+  background:var(--gold);
+  color:#14203a;
 }
 
 #status {
-  font-size: 12px;
-  color: #edc65e;
-  margin-top: 12px;
-  min-height: 18px;
+  margin-top:15px;
+  min-height:20px;
+  font-size:12px;
+  color:var(--gold);
+  line-height:1.6;
+  overflow-wrap:anywhere;
 }
 
-@media(max-width:750px) {
+footer {
+  text-align:center;
+  padding:28px 12px;
+  color:#a6b5ce;
+  font-size:12px;
+  line-height:2;
+}
+
+@media(max-width:760px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns:1fr;
   }
 
   .container {
-    width: 94%;
-    margin: 18px auto;
+    margin:18px auto;
   }
 
   .panel {
-    padding: 17px;
+    padding:17px;
   }
 
   canvas {
-    max-height: 400px;
+    max-height:440px;
   }
 }
 
-@media(max-width:380px) {
-  .actions {
-    grid-template-columns: 1fr;
+@media(max-width:390px) {
+  .actions,.secondary-actions {
+    grid-template-columns:1fr;
   }
 }
 </style>
@@ -263,13 +342,16 @@ footer {
 
   <div class="layout">
 
+    <!-- LEFT PANEL -->
+
     <section class="panel">
+
       <h3>Upload Your Photograph</h3>
 
       <label class="upload" for="photoInput">
         <div class="symbol">📸</div>
         <strong>Choose Your Photo</strong>
-        <p>JPG, PNG or WEBP · Maximum 15 MB</p>
+        <p>JPG · PNG · WEBP · Maximum 15 MB</p>
       </label>
 
       <input
@@ -287,13 +369,8 @@ footer {
             Zoom
             <span id="zoomValue">100%</span>
           </label>
-          <input
-            type="range"
-            id="zoom"
-            min="100"
-            max="250"
-            value="100"
-          >
+          <input type="range" id="zoom"
+            min="100" max="250" value="100">
         </div>
 
         <div class="control">
@@ -301,13 +378,8 @@ footer {
             Horizontal Position
             <span id="xValue">0</span>
           </label>
-          <input
-            type="range"
-            id="posX"
-            min="-100"
-            max="100"
-            value="0"
-          >
+          <input type="range" id="posX"
+            min="-100" max="100" value="0">
         </div>
 
         <div class="control">
@@ -315,13 +387,8 @@ footer {
             Vertical Position
             <span id="yValue">0</span>
           </label>
-          <input
-            type="range"
-            id="posY"
-            min="-100"
-            max="100"
-            value="0"
-          >
+          <input type="range" id="posY"
+            min="-100" max="100" value="0">
         </div>
 
         <button class="reset" id="reset" disabled>
@@ -331,13 +398,16 @@ footer {
       </div>
 
       <div id="status">Upload a photograph to begin.</div>
+
     </section>
+
+    <!-- RIGHT PANEL -->
 
     <section class="panel preview-panel">
 
       <h3>Your SANKALP Photograph</h3>
 
-      <div class="preview-area" id="previewArea">
+      <div class="preview-area">
 
         <div class="placeholder" id="placeholder">
           🖼️<br>
@@ -355,9 +425,32 @@ footer {
           ↓ Download HD
         </button>
 
-        <button class="whatsapp" id="share" disabled>
-          Share on WhatsApp
+        <button class="upload-online" id="uploadOnline" disabled>
+          ☁ Upload to ImgBB
         </button>
+
+      </div>
+
+      <div class="secondary-actions">
+
+        <button class="whatsapp" id="share" disabled>
+          WhatsApp Share
+        </button>
+
+        <button class="copy" id="copy" disabled>
+          Copy Image Link
+        </button>
+
+      </div>
+
+      <div class="link-area" id="linkArea">
+
+        <label>YOUR HOSTED PHOTOGRAPH URL</label>
+
+        <div class="link-row">
+          <input type="text" id="imageURL" readonly>
+          <button id="copyURL">COPY</button>
+        </div>
 
       </div>
 
@@ -368,92 +461,156 @@ footer {
 </main>
 
 <footer>
-  © 2027 SANKALP-2K27 · Samartha Vidyaniketana Trust (R)
-  <br><br>
+  © 2027 SANKALP-2K27
+  <br>
+  Samartha Vidyaniketana Trust (R)
+  <br>
   BEST English Medium School & BEST International P.U. College
 </footer>
 
 <script>
+
+// ==========================================
+// 1. IMGBB CONFIGURATION
+// ==========================================
+
+// IMPORTANT:
+// Replace this placeholder with your NEW ImgBB API key.
+// For a public website, move this key to a backend proxy.
+
+const IMGBB_API_KEY = "PASTE_YOUR_NEW_API_KEY_HERE";
+
+// Uploaded final images expire after 7 days.
+// Set to null if you intentionally want no expiry.
+
+const IMAGE_EXPIRATION = 604800;
+
+
+// ==========================================
+// 2. ELEMENTS
+// ==========================================
+
 const photoInput = document.getElementById("photoInput");
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
-
-const frame = new Image();
-frame.src = "./border.png";
-
-let photo = null;
-let photoURL = null;
-let frameReady = false;
 
 const zoom = document.getElementById("zoom");
 const posX = document.getElementById("posX");
 const posY = document.getElementById("posY");
 
 const downloadBtn = document.getElementById("download");
+const uploadBtn = document.getElementById("uploadOnline");
 const shareBtn = document.getElementById("share");
+const copyBtn = document.getElementById("copy");
+
 const resetBtn = document.getElementById("reset");
 const status = document.getElementById("status");
 
+const linkArea = document.getElementById("linkArea");
+const imageURLInput = document.getElementById("imageURL");
+
+
+// ==========================================
+// 3. FRAME
+// ==========================================
+
+const frame = new Image();
+
+let frameReady = false;
+let photo = null;
+let currentImageURL = "";
+let currentDeleteURL = "";
+let isUploading = false;
+
 frame.onload = () => {
+
   frameReady = true;
+
   canvas.width = frame.naturalWidth;
   canvas.height = frame.naturalHeight;
 
   if (photo) render();
+
 };
 
 frame.onerror = () => {
   status.textContent =
-    "Could not load border.png. Check that it is in the same folder.";
+    "ERROR: border.png not found. Keep it beside index.html.";
 };
 
-photoInput.addEventListener("change", async (e) => {
+frame.src = "./border.png";
 
-  const file = e.target.files[0];
+
+// ==========================================
+// 4. PHOTO UPLOAD
+// ==========================================
+
+photoInput.addEventListener("change", async (event) => {
+
+  const file = event.target.files[0];
 
   if (!file) return;
-
-  if (file.size > 15 * 1024 * 1024) {
-    status.textContent = "Please choose a photo under 15 MB.";
-    photoInput.value = "";
-    return;
-  }
 
   if (!file.type.startsWith("image/")) {
     status.textContent = "Please select a valid image.";
     return;
   }
 
+  if (file.size > 15 * 1024 * 1024) {
+    status.textContent = "Maximum photo size is 15 MB.";
+    return;
+  }
+
   try {
+
     const bitmap = await createImageBitmap(file);
 
-    if (photoURL) URL.revokeObjectURL(photoURL);
+    if (photo && photo.close) photo.close();
 
-    photoURL = URL.createObjectURL(file);
     photo = bitmap;
+
+    // A new photo invalidates the previous hosted link.
+    currentImageURL = "";
+    currentDeleteURL = "";
+
+    linkArea.style.display = "none";
+
+    copyBtn.disabled = true;
+    shareBtn.disabled = true;
 
     resetAdjustments();
 
     if (frameReady) {
       render();
     } else {
-      status.textContent = "Loading photo frame...";
+      status.textContent = "Loading event frame...";
     }
 
   } catch (error) {
-    status.textContent = "Unable to open this photograph.";
+
+    status.textContent = "Unable to read photograph.";
+
   }
+
 });
 
+
+// ==========================================
+// 5. ADJUSTMENTS
+// ==========================================
+
 function resetAdjustments() {
+
   zoom.value = 100;
   posX.value = 0;
   posY.value = 0;
 
   updateLabels();
+
 }
 
 function updateLabels() {
+
   document.getElementById("zoomValue").textContent =
     zoom.value + "%";
 
@@ -462,7 +619,33 @@ function updateLabels() {
 
   document.getElementById("yValue").textContent =
     posY.value;
+
 }
+
+[zoom, posX, posY].forEach(input => {
+
+  input.addEventListener("input", () => {
+
+    updateLabels();
+
+    render();
+
+  });
+
+});
+
+resetBtn.addEventListener("click", () => {
+
+  resetAdjustments();
+
+  render();
+
+});
+
+
+// ==========================================
+// 6. GENERATE FINAL PHOTOGRAPH
+// ==========================================
 
 function render() {
 
@@ -473,7 +656,8 @@ function render() {
 
   ctx.clearRect(0, 0, cw, ch);
 
-  // Automatically fit photograph into canvas.
+  // Fit photograph to the entire transparent frame canvas.
+
   const baseScale = Math.max(
     cw / photo.width,
     ch / photo.height
@@ -492,7 +676,8 @@ function render() {
     (ch - drawHeight) / 2 +
     (Number(posY.value) / 100) * ch * 0.35;
 
-  // Draw user's photograph first.
+  // First: visitor photograph.
+
   ctx.drawImage(
     photo,
     offsetX,
@@ -501,7 +686,8 @@ function render() {
     drawHeight
   );
 
-  // Draw transparent event frame above photo.
+  // Second: transparent SANKALP frame.
+
   ctx.drawImage(
     frame,
     0,
@@ -511,103 +697,254 @@ function render() {
   );
 
   canvas.hidden = false;
+
   document.getElementById("placeholder").hidden = true;
 
   downloadBtn.disabled = false;
-  shareBtn.disabled = false;
+  uploadBtn.disabled = false;
   resetBtn.disabled = false;
 
   status.textContent = "Your SANKALP photograph is ready!";
-  updateLabels();
+
 }
 
-[zoom, posX, posY].forEach(input => {
-  input.addEventListener("input", () => {
-    updateLabels();
-    render();
+
+// ==========================================
+// 7. DOWNLOAD HD PNG
+// ==========================================
+
+function getFinalBlob() {
+
+  return new Promise((resolve, reject) => {
+
+    canvas.toBlob(blob => {
+
+      if (!blob) {
+        reject(new Error("Could not generate final PNG."));
+        return;
+      }
+
+      resolve(blob);
+
+    }, "image/png");
+
   });
-});
 
-resetBtn.addEventListener("click", () => {
-  resetAdjustments();
-  render();
-});
+}
 
-function downloadImage() {
+downloadBtn.addEventListener("click", async () => {
 
-  if (!photo) return;
+  try {
 
-  canvas.toBlob(blob => {
-
-    if (!blob) {
-      status.textContent = "Image generation failed.";
-      return;
-    }
+    const blob = await getFinalBlob();
 
     const url = URL.createObjectURL(blob);
+
     const a = document.createElement("a");
 
     a.href = url;
     a.download = "SANKALP-2K27-Photo.png";
 
     document.body.appendChild(a);
+
     a.click();
+
     a.remove();
 
     setTimeout(() => URL.revokeObjectURL(url), 10000);
 
-  }, "image/png");
-}
+    status.textContent = "HD photograph downloaded!";
 
-downloadBtn.addEventListener("click", downloadImage);
+  } catch (error) {
 
-shareBtn.addEventListener("click", async () => {
+    status.textContent = error.message;
 
-  if (!photo) return;
+  }
 
-  canvas.toBlob(async blob => {
+});
 
-    if (!blob) return;
 
-    const file = new File(
-      [blob],
-      "SANKALP-2K27-Photo.png",
-      { type: "image/png" }
+// ==========================================
+// 8. UPLOAD FINAL IMAGE TO IMGBB
+// ==========================================
+
+uploadBtn.addEventListener("click", async () => {
+
+  if (!photo || isUploading) return;
+
+  if (
+    !IMGBB_API_KEY ||
+    IMGBB_API_KEY === "PASTE_YOUR_NEW_API_KEY_HERE"
+  ) {
+
+    status.textContent =
+      "Please configure your new ImgBB API key first.";
+
+    return;
+
+  }
+
+  try {
+
+    isUploading = true;
+
+    uploadBtn.disabled = true;
+
+    uploadBtn.textContent = "Uploading...";
+
+    status.textContent =
+      "Generating and uploading your final photograph...";
+
+    // Get the combined photograph, not the original.
+
+    const blob = await getFinalBlob();
+
+    const formData = new FormData();
+
+    formData.append(
+      "image",
+      blob,
+      "SANKALP-2K27-Photo.png"
     );
 
-    try {
+    formData.append(
+      "name",
+      "SANKALP-2K27"
+    );
 
-      if (
-        navigator.canShare &&
-        navigator.canShare({ files: [file] })
-      ) {
-        await navigator.share({
-          files: [file],
-          title: "SANKALP-2K27",
-          text: "My SANKALP-2K27 Annual Day photograph!"
-        });
+    const endpoint = new URL(
+      "https://api.imgbb.com/1/upload"
+    );
 
-      } else {
-        downloadImage();
+    endpoint.searchParams.set(
+      "key",
+      IMGBB_API_KEY
+    );
 
-        window.open(
-          "https://wa.me/?text=" +
-          encodeURIComponent(
-            "My SANKALP-2K27 Annual Day photograph!"
-          ),
-          "_blank"
-        );
-      }
+    if (IMAGE_EXPIRATION) {
 
-    } catch (error) {
-      if (error.name !== "AbortError") {
-        status.textContent =
-          "Please download the image and share it manually.";
-      }
+      endpoint.searchParams.set(
+        "expiration",
+        IMAGE_EXPIRATION
+      );
+
     }
 
-  }, "image/png");
+    const response = await fetch(endpoint.toString(), {
+      method: "POST",
+      body: formData
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+
+      throw new Error(
+        result.error?.message || "ImgBB upload failed."
+      );
+
+    }
+
+    // Store returned URLs.
+
+    currentImageURL = result.data.url;
+
+    currentDeleteURL = result.data.delete_url;
+
+    imageURLInput.value = currentImageURL;
+
+    linkArea.style.display = "block";
+
+    copyBtn.disabled = false;
+
+    shareBtn.disabled = false;
+
+    status.textContent =
+      "SUCCESS! Your photograph is hosted on ImgBB.";
+
+  } catch (error) {
+
+    console.error(error);
+
+    status.textContent =
+      "Upload failed: " + error.message;
+
+  } finally {
+
+    isUploading = false;
+
+    uploadBtn.disabled = false;
+
+    uploadBtn.textContent = "☁ Upload to ImgBB";
+
+  }
+
 });
+
+
+// ==========================================
+// 9. COPY IMAGE LINK
+// ==========================================
+
+async function copyImageLink() {
+
+  if (!currentImageURL) return;
+
+  try {
+
+    await navigator.clipboard.writeText(currentImageURL);
+
+    status.textContent = "Image link copied successfully!";
+
+  } catch (error) {
+
+    imageURLInput.select();
+
+    document.execCommand("copy");
+
+    status.textContent = "Image link copied!";
+
+  }
+
+}
+
+copyBtn.addEventListener("click", copyImageLink);
+
+document.getElementById("copyURL").addEventListener(
+  "click",
+  copyImageLink
+);
+
+
+// ==========================================
+// 10. WHATSAPP SHARE
+// ==========================================
+
+shareBtn.addEventListener("click", () => {
+
+  if (!currentImageURL) {
+
+    status.textContent =
+      "Please upload your photograph to ImgBB first.";
+
+    return;
+
+  }
+
+  const message =
+    "📸 My SANKALP-2K27 Annual Day Photograph!\n\n" +
+    "Created with BEST English Medium School & " +
+    "BEST International PU College.\n\n" +
+    currentImageURL;
+
+  const whatsappURL =
+    "https://wa.me/?text=" +
+    encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
+
+});
+
 </script>
 
 </body>
